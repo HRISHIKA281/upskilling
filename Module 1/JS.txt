@@ -1,0 +1,387 @@
+Exercise 1: JavaScript Basics &amp; Setup
+// File: main.js
+// Log initialization step to the console
+console.log(&quot;Welcome to the Community Portal&quot;);
+// Add an event listener to run when the page has fully parsed and parsed the DOM
+window.addEventListener(&quot;load&quot;, () =&gt; {
+alert(&quot;Welcome to the Local Community Event Portal! Page is fully loaded.&quot;);
+});
+
+Exercise 2: Syntax, Data Types, and Operators
+// Declaring constants for static properties
+const eventName = &quot;Tech Innovators Meetup&quot;;
+const eventDate = &quot;2026-06-10&quot;;
+// Declaring mutable variable for dynamic seats
+let availableSeats = 45;
+// Registration handler executing numerical reduction operation
+function handleRegistration() {
+if (availableSeats &gt; 0) {
+availableSeats--; // Decrement seat count
+// Output confirmation details using clean template literals
+console.log(`Successfully registered for &quot;${eventName}&quot; on ${eventDate}.
+Remaining open seats: ${availableSeats}.`);
+} else {
+console.log(`Registration failed. &quot;${eventName}&quot; is fully booked.`);
+}
+}
+
+Exercise 3: Conditionals, Loops, and Error Handling
+// Mock array containing multiple structural layout parameters
+const portalEvents = [
+{ title: &quot;Tech Meetup&quot;, date: new Date(&quot;2026-06-10&quot;), seats: 12, isPast: false },
+{ title: &quot;AI Summit&quot;, date: new Date(&quot;2026-05-15&quot;), seats: 0, isPast: false },
+{ title: &quot;Baking Workshop&quot;, date: new Date(&quot;2025-11-20&quot;), seats: 5, isPast: true }
+
+];
+// Display logic loop executing row validation constraints safely
+portalEvents.forEach((evt) =&gt; {
+// Condition block filtering past items or exhausted seating capacities
+if (evt.isPast || evt.seats &lt;= 0) {
+console.log(`Hiding Event: &quot;${evt.title}&quot; (Reason: Inactive status or fully
+booked)`);
+} else {
+console.log(`Displaying Active Event: &quot;${evt.title}&quot; - Seats Available:
+${evt.seats}`);
+}
+});
+// Structural registration action protected inside safe try-catch parameters
+function processSeatReservation(evt) {
+try {
+if (!evt || evt.seats &lt;= 0) {
+throw new Error(&quot;Reservation invalid: Target event has no remaining
+vacancies.&quot;);
+}
+evt.seats--;
+console.log(`Reservation verified successfully. Current seats remaining:
+${evt.seats}`);
+} catch (error) {
+console.error(`[Registration Exception Error Handled]: ${error.message}`);
+}
+}
+
+Exercise 4: Functions, Scope, Closures, and Higher-Order Functions
+// Global events array state catalog
+const eventsList = [];
+// Clean standard event insertion function mapping default parameter options
+function addEvent(title, category, seats = 30) {
+eventsList.push({ title, category, seats });
+}
+// Higher-order dynamic filter pipeline processing functional parameters
+function filterEvents(callback) {
+return eventsList.filter(callback);
+}
+// Closure layout function protecting internal registration counts from global
+collision
+function createCategoryTracker(categoryName) {
+let totalRegisteredUsersCount = 0; // Encapsulated variable state inside closure
+scope
+
+return {
+incrementCount() {
+totalRegisteredUsersCount++;
+console.log(`[Closure Scope State Update] Category &quot;${categoryName}&quot;
+metrics: ${totalRegisteredUsersCount} total registrations.`);
+},
+getCount() {
+return totalRegisteredUsersCount;
+}
+};
+}
+// Execution initialization examples
+addEvent(&quot;Modern Web Design&quot;, &quot;Technology&quot;, 40);
+addEvent(&quot;Live Jazz Night&quot;, &quot;Music&quot;, 15);
+// Running higher-order filter via clear inline callback syntax
+const musicTracks = filterEvents(evt =&gt; evt.category === &quot;Music&quot;);
+const techTracker = createCategoryTracker(&quot;Technology&quot;);
+techTracker.incrementCount();
+
+Exercise 5: Objects and Prototypes
+// Defining ES6 blueprint class architecture for community events mapping
+class CommunityEvent {
+constructor(title, date, seats) {
+this.title = title;
+this.date = date;
+this.seats = seats;
+}
+}
+// Attaching object prototype function capability to manage real-world business items
+CommunityEvent.prototype.checkAvailability = function() {
+return this.seats &gt; 0;
+};
+// Instantiating object context tracking state
+const instanceMeetup = new CommunityEvent(&quot;AI Breakthroughs&quot;, &quot;2026-08-14&quot;, 10);
+console.log(`Is available: ${instanceMeetup.checkAvailability()}`);
+// Display entries structural matrix breakdown components via standard reflection APIs
+console.log(&quot;Object Key/Value Key Map Mirror Reflections:&quot;);
+Object.entries(instanceMeetup).forEach(([key, value]) =&gt; {
+console.log(` -&gt; Element key descriptor: [${key}] maps to parameter values:
+(${value})`);
+});
+
+Exercise 6: Arrays and Methods
+const centralRepository = [
+{ title: &quot;Symphony Orchestrals&quot;, category: &quot;Music&quot;, price: 25 },
+{ title: &quot;HTML5 Core Deep Dive&quot;, category: &quot;Technology&quot;, price: 0 }
+];
+// 1. Array CRUD Insertion step via native .push method
+centralRepository.push({ title: &quot;Rock Anthem Session&quot;, category: &quot;Music&quot;, price: 15
+});
+// 2. Functional extraction filter returning music components
+const filteredMusicEvents = centralRepository.filter(evt =&gt; evt.category === &quot;Music&quot;);
+// 3. Structural map transformation formatting clean card strings array structures
+const dynamicDisplayCardsHTML = centralRepository.map(evt =&gt; {
+return `
+&lt;div class=&quot;ui-card&quot;&gt;
+&lt;h4&gt;${evt.title}&lt;/h4&gt;
+&lt;span class=&quot;badge&quot;&gt;${evt.category}&lt;/span&gt;
+&lt;/div&gt;`;
+});
+
+Exercise 7: DOM Manipulation
+// Targeting global section display element frame container
+const displayViewportGrid = document.querySelector(&quot;#events-viewport-grid&quot;);
+function renderEventCards(eventsArray) {
+// Clear inner wrapper layouts to reset container bounds cleanly
+displayViewportGrid.innerHTML = &quot;&quot;;
+eventsArray.forEach(evt =&gt; {
+// Create individual card elements natively inside code
+const cardNode = document.createElement(&quot;div&quot;);
+cardNode.className = &quot;portal-event-card shadow-sm&quot;;
+cardNode.innerHTML = `
+&lt;h3&gt;${evt.title}&lt;/h3&gt;
+&lt;p&gt;Seats Left: &lt;span id=&quot;seats-counter-${evt.id}&quot;&gt;${evt.seats}&lt;/span&gt;&lt;/p&gt;
+&lt;button class=&quot;action-btn&quot;
+onclick=&quot;executeCardRegistration(${evt.id})&quot;&gt;Reserve Seat&lt;/button&gt;
+`;
+// Appending structural item frames cleanly inside target node view tree
+displayViewportGrid.appendChild(cardNode);
+});
+}
+
+function updateCardSeatsUI(eventId, currentSeatsRemainingValue) {
+const activeLabelNode = document.querySelector(`#seats-counter-${eventId}`);
+if (activeLabelNode) {
+activeLabelNode.textContent = currentSeatsRemainingValue;
+}
+}
+
+Exercise 8: Event Handling
+// 1. Initializing inline execution tracking listeners directly on elements
+function executeCardRegistration(eventId) {
+console.log(`Registering user interest context validation mapping for event
+identifier sequence index: ${eventId}`);
+}
+// 2. Binding clear change events onto dropdown element fields dynamically
+const filterDropdownSelector = document.querySelector(&quot;#category-dropdown-filter&quot;);
+if (filterDropdownSelector) {
+filterDropdownSelector.addEventListener(&quot;change&quot;, (event) =&gt; {
+const structuralSelectionFilterValue = event.target.value;
+console.log(`Category parameters shifted. Re-filtering listings index mapping
+by: ${structuralSelectionFilterValue}`);
+});
+}
+// 3. Capturing keydown keyboard keystroke input indexes for instant global keyword
+matching
+const inputQueryFieldSearchBox = document.querySelector(&quot;#portal-search-box&quot;);
+if (inputQueryFieldSearchBox) {
+inputQueryFieldSearchBox.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+// Log keystrokes or trace quick escape routines matching standard text
+parameters
+console.log(`Active incremental search buffer capturing string query key
+context: ${event.key}`);
+});
+}
+
+Exercise 9: Async JS, Promises, and Async/Await
+// Mock base remote endpoint definition strings
+const MOCK_API_PORTAL_URL = &quot;https://api.portal.local/v1/events&quot;;
+// Implementation Version Alpha: Legacy Promise method architecture chaining
+function loadEventsWithPromises() {
+fetch(MOCK_API_PORTAL_URL)
+.then(response =&gt; {
+if (!response.ok) throw new Error(&quot;Network validation fetch trace down
+
+pipeline dropped.&quot;);
+return response.json();
+})
+.then(data =&gt; console.log(&quot;Data extracted via basic Promise chain:&quot;, data))
+.catch(err =&gt; console.error(&quot;Error handler caught exception path:&quot;, err));
+}
+// Implementation Version Beta: Modern refined implementation tracking clean execution
+patterns
+async function loadEventsWithAsyncAwait() {
+const loadingSpinnerElement = document.querySelector(&quot;#viewport-spinner-loader&quot;);
+try {
+// Toggle loading indicator visibility on frame pipeline interface
+if (loadingSpinnerElement) loadingSpinnerElement.style.display = &quot;block&quot;;
+const feedbackStreamResponse = await fetch(MOCK_API_PORTAL_URL);
+if (!feedbackStreamResponse.ok) {
+throw new Error(`Remote asset retrieval fault reported. Status trace code
+details: ${feedbackStreamResponse.status}`);
+}
+const cleanParsedDataJSON = await feedbackStreamResponse.json();
+console.log(&quot;Assets loaded cleanly via asynchronous wait loops:&quot;,
+cleanParsedDataJSON);
+} catch (faultException) {
+console.error(`[Asynchronous Interface Fetch Exception Block Triggered]:
+${faultException.message}`);
+} finally {
+// Purge visual indicator item safely once execution bounds are completed
+if (loadingSpinnerElement) loadingSpinnerElement.style.display = &quot;none&quot;;
+}
+}
+
+Exercise 10: Modern JavaScript Features (ES6+)
+// 1. Clean usage of variable tracking keywords combined with clear default function
+initializers
+const instantiateEventRegistryCard = (title, location = &quot;Community Center Center Hub&quot;)
+=&gt; {
+return { title, location, createdAt: new Date() };
+};
+// 2. Destructuring configuration syntax processing object variables parameters
+cleanly
+const sampleProfileRecordObject = { userHandle: &quot;Alice&quot;, trackingEmail:
+&quot;alice@domain.com&quot;, accessRole: &quot;Standard&quot; };
+const { userHandle, trackingEmail } = sampleProfileRecordObject;
+// 3. Leverage the modern structural arrays spread operators copy clone vectors
+
+const masterBaseEventsCatalog = [{ id: 101, text: &quot;A&quot; }, { id: 102, text: &quot;B&quot; }];
+// Cloning original storage pointers space index cleanly, protecting raw references
+against mutation parameters during processing modifications
+const isolatedWorkingCloneWorkspace = [...masterBaseEventsCatalog];
+isolatedWorkingCloneWorkspace.push({ id: 103, text: &quot;C&quot; });
+
+Exercise 11: Working with Forms
+const targetPortalRegistrationFormNode = document.querySelector(&quot;#portal-signup-
+form&quot;);
+if (targetPortalRegistrationFormNode) {
+targetPortalRegistrationFormNode.addEventListener(&quot;submit&quot;, function(event) {
+// Intercept standard browser pipeline form posting submission routines
+event.preventDefault();
+// Extract inner input configurations neatly via the elements index tracker
+const fieldNameValue =
+targetPortalRegistrationFormNode.elements[&quot;formNameInput&quot;].value.trim();
+const fieldEmailValue =
+targetPortalRegistrationFormNode.elements[&quot;formEmailInput&quot;].value.trim();
+let localValidationPassStatusFlag = true;
+// Reset dynamic field alert structures
+clearInlineFormValidationAlerts();
+if (fieldNameValue.length &lt; 2) {
+showInlineFieldError(&quot;formNameInput&quot;, &quot;Profile title string length must
+exceed minimum characters boundary caps.&quot;);
+localValidationPassStatusFlag = false;
+}
+if (!fieldEmailValue.includes(&quot;@&quot;)) {
+showInlineFieldError(&quot;formEmailInput&quot;, &quot;Target parameter syntax formatting
+configuration fault: Missing &#39;@&#39; structural notation marker.&quot;);
+localValidationPassStatusFlag = false;
+}
+if (localValidationPassStatusFlag) {
+console.log(&quot;Validation metrics cleared cleanly. Initializing structural
+transaction pipelines processing values payload:&quot;, { fieldNameValue, fieldEmailValue
+});
+}
+});
+}
+function showInlineFieldError(inputElementNameKey, clearErrorMessageStringText) {
+
+const referenceElementFieldNode = document.querySelector(`#error-label-node-
+${inputElementNameKey}`);
+if (referenceElementFieldNode) {
+referenceElementFieldNode.textContent = clearErrorMessageStringText;
+referenceElementFieldNode.style.display = &quot;block&quot;;
+}
+}
+function clearInlineFormValidationAlerts() {
+document.querySelectorAll(&quot;.form-validation-error-span&quot;).forEach(node =&gt;
+node.style.display = &quot;none&quot;);
+}
+
+Exercise 12: AJAX &amp; Fetch API Integration
+function transmitUserRegistrationPayload(payloadDataParametersObject) {
+const REMOTE_SUBMIT_MOCK_ENDPOINT = &quot;https://api.portal.local/v1/registrations&quot;;
+// Use Fetch API mapping parameters configuring network transmission
+configurations
+fetch(REMOTE_SUBMIT_MOCK_ENDPOINT, {
+method: &quot;POST&quot;,
+headers: {
+&quot;Content-Type&quot;: &quot;application/json&quot;
+},
+body: JSON.stringify(payloadDataParametersObject)
+})
+.then(transmissionStreamResponse =&gt; {
+if (!transmissionStreamResponse.ok) throw new Error(&quot;Server processed
+transaction sequence reporting fault flags.&quot;);
+return transmissionStreamResponse.json();
+})
+.then(resultConfirmationStream =&gt; {
+// Simulate a tiny networking operational constraint delay using clear native
+delay timers routines
+setTimeout(() =&gt; {
+displayGlobalPortalStatusAlert(&quot;Ticket registration verified
+successfully!&quot;, &quot;success&quot;);
+}, 800);
+})
+.catch(networkFaultTrackingError =&gt; {
+console.error(&quot;Critical submission stream asset tracking dropped:&quot;,
+networkFaultTrackingError);
+displayGlobalPortalStatusAlert(&quot;Transaction processing dropped. Please verify
+connections and re-initialize process channels.&quot;, &quot;danger&quot;);
+});
+}
+function displayGlobalPortalStatusAlert(message, structuralVariantStyle) {
+
+const alertBoxContainerNode = document.querySelector(&quot;#global-portal-alert-system-
+banner&quot;);
+if (alertBoxContainerNode) {
+alertBoxContainerNode.className = `alert alert-${structuralVariantStyle} d-
+block`;
+alertBoxContainerNode.textContent = message;
+}
+}
+
+Exercise 13: Debugging and Testing Matrix Overview
+function debugEventRegistrationLifecycle(formSubmissionTransactionEventObject) {
+console.log(&quot;--- SYSTEM TRACE INITIALIZED: Entering Registration Form Lifespans
+Verification Pipelines ---&quot;);
+// Adding standard browser execution break points directly inside software testing
+scripts routines
+debugger;
+const contextTrackingPayload = {
+timestamp: Date.now(),
+clientOriginSource: window.location.origin,
+formFieldsCapturedDataDump: Object.fromEntries(new
+FormData(formSubmissionTransactionEventObject.target))
+};
+// Debug Trace Step 1: Logging parsed output verification metrics
+console.log(&quot;[Diagnostics Audit Step 1 Log] Form data conversion elements
+dictionary compiled mapping inputs: &quot;, contextTrackingPayload);
+// Debug Trace Step 2: Formulating external transaction payload verification
+checks before pushing records down the wire
+console.assert(contextTrackingPayload.formFieldsCapturedDataDump.email !== &quot;&quot;,
+&quot;Diagnostics Validation Watch Alert: Missing structural electronic contact address
+credentials identifier mappings.&quot;);
+console.log(&quot;--- SYSTEM TRACE EXITED: Transaction configurations structural checks
+completed. Passing pipeline thread back to system processes ---&quot;);
+}
+
+Exercise 14: jQuery Integration vs Modern Reactive Component
+Frameworks
+// Using jQuery framework parameters binding click interactions across action
+endpoints selectors
+$(document).ready(function() {
+// 1. Binding listener handlers smoothly via legacy chain bindings mappings
+
+configurations
+$(&#39;#registerBtn&#39;).click(function(event) {
+console.log(&quot;[jQuery Framework Tracking Event Triggered]: Selection intercept
+completed.&quot;);
+// 2. Initializing standard graphic transform transitions effects pipelines
+configurations smoothly across view blocks
+$(&#39;.eventCard-container-node&#39;).fadeOut(200, function() {
+console.log(&quot;View layout faded out. Changing context structures.&quot;);
+$(this).fadeIn(300);
+});
+});
+});
+

@@ -1,0 +1,201 @@
+Exercise 1: Why CSS? Inline vs. Internal vs. External
+<!-- HTML Architecture showing Inline and Internal CSS Inclusion -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Community Event Portal</title>
+    
+    <!-- Embedded/Internal Style for background declaration -->
+    <style>
+        body {
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+    
+    <!-- Linking external sheet stylesheet containing structural rules -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Inline style snippet making a specific heading red -->
+    <h1 style="color: red;">Welcome to the Community Event Portal</h1>
+</body>
+</html>
+Exercises 2 - 10: Complete styles.css Stylesheet Document
+
+
+/* Typography Font Ingestion from Google Fonts API */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+
+   EXERCISE 2 & 3: Syntax Consistency, Comments & Selectors Playground
+ 
+
+/* Universal Selector: Structural reset ensuring margin baseline cross-compatibility */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base Body Environment Layout Context */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* Fallback hex coloration parameter */
+    background-image: url('images/portal-mesh-pattern.png'); /* Asset background image */
+    background-repeat: repeat;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Element Selector: Formatting section headers */
+h2 {
+    font-size: 1.75rem;
+    color: #0f172a;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+/* Grouping Selector: Standardizes typographic sizing for components */
+h3, p {
+    color: #475569;
+    letter-spacing: 0.01em;
+}
+
+/* ID Selector: Unique Banner Header component matching specific portal elements */
+#mainHeader {
+    /* Background Gradient Interpolation mapping linear angles safely */
+    background: linear-gradient(135deg, #005a9e 0%, #0082b4 100%);
+    color: #ffffff;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+
+   EXERCISE 6: Link and List Menu Customization
+ 
+/* Target specific menus within the navigation headers */
+.navMenu {
+    list-style-type: none; /* Disables default item bullet markers */
+    margin: 1.5rem 0;
+}
+
+.navMenu li {
+    display: inline-block;
+    margin-right: 1.5rem; /* Layout element padding separator spacing controls */
+}
+
+/* Pseudo-Class Chain Sequence Implementations */
+.navMenu a:link {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.navMenu a:visited {
+    color: #94a3b8;
+}
+
+.navMenu a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.navMenu a:active {
+    color: #38bdf8;
+}
+
+
+   EXERCISE 7: Clean Admin Table Typography & Layout Borders
+ 
+table {
+    width: 100%;
+    border-collapse: collapse; /* Aggregates adjacent column boundaries */
+    margin-top: 1.5rem;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th {
+    background-color: #005a9e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Structural Row Zebra Striping Selection Optimization */
+table tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+
+.eventCard {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;           /* Internal spacing context container bounds */
+    margin: 1.25rem 0;         /* External structural positioning margins */
+}
+
+/* Form management styling emphasizing focus highlight properties */
+.form-field {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e1;
+}
+
+.form-field:focus {
+    /* Focus outline highlighting specific elements avoiding layout shifts */
+    outline: 2px solid #0082b4;
+    outline-offset: 1px;
+}
+
+/* Layout Control comparison items definitions */
+.invisible-block {
+    visibility: hidden; /* Item stays in track layer maintaining spatial layout grids */
+}
+
+.purged-block {
+    display: none; /* Completely drops out of the rendering pipeline footprint */
+}
+
+
+   EXERCISE 9: Multiple Column Text Distribution Layouts
+
+.newspaper-bulletin {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid #e2e8f0;
+    text-align: justify;
+}
+
+
+   EXERCISE 10: Responsive Web Design Media Queries Window
+  
+@media screen and (max-width: 768px) {
+    /* Responsive stacking parameters reshaping inline lists */
+    .navMenu li {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    /* Scaling factor constraint handling web elements */
+    .responsive-media-block {
+        max-width: 100%;
+        height: auto;
+    }
+}

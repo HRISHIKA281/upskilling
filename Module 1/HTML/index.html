@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+
+    <!-- Internal CSS -->
+    <style>
+        /* Welcome banner using ID */
+        #welcomeBanner {
+            background-color: blue;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Highlight class */
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        .event-image {
+            border: 3px solid black;
+            width: 200px;
+            height: 150px;
+        }
+
+        .form-container {
+    width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+form label {
+    font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.feedback-form {
+    width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background-color: #f2f2f2;
+}
+
+.feedback-image {
+    width: 200px;
+    height: 150px;
+    border: 2px solid black;
+    cursor: pointer;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Welcome Banner -->
+    <div id="welcomeBanner">
+        <h2>Welcome, Student!</h2>
+        <p>
+            Get exciting discounts today!
+            <span style="color: red; font-weight: bold;">
+                Special Offer: 50% OFF on Premium Courses!
+            </span>
+        </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a> |
+        <a href="#events">Events</a> |
+        <a href="#contact">Contact</a> |
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+            <h1 class="highlight">Home</h1>
+            <p>Welcome to the Student Portal.</p>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <h1>Events</h1>
+            <p class="highlight">
+                Upcoming college events will appear here.
+            </p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h1>Contact</h1>
+            <p>Email: support@studentportal.com</p>
+        </section>
+
+        <!-- Image Gallery Section -->
+<section id="gallery">
+    <h1 class="highlight">Community Event Gallery</h1>
+
+    <table border="1" cellspacing="10">
+        <caption>
+            <strong>Memories from Past Community Events</strong>
+        </caption>
+
+        <!-- Row 1 -->
+        <tr>
+            <td align="center">
+                <img src="event1.jpg"
+                     alt="Sports Day"
+                     title="Annual Sports Day"
+                     class="event-image">
+                <p><b>Sports Day 2025</b></p>
+            </td>
+
+            <td align="center">
+                <img src="event2.jpg"
+                     alt="Cultural Fest"
+                     title="College Cultural Festival"
+                     class="event-image">
+                <p><b>Cultural Fest</b></p>
+            </td>
+
+            <td align="center">
+                <img src="event3.jpg"
+                     alt="Workshop"
+                     title="Technical Workshop"
+                     class="event-image">
+                <p><b>Tech Workshop</b></p>
+            </td>
+        </tr>
+
+        <!-- Row 2 -->
+        <tr>
+            <td align="center">
+                <img src="event4.jpg"
+                     alt="Seminar"
+                     title="Career Seminar"
+                     class="event-image">
+                <p><b>Career Seminar</b></p>
+            </td>
+
+            <td align="center">
+                <img src="event5.jpg"
+                     alt="Tree Plantation"
+                     title="Environmental Activity"
+                     class="event-image">
+                <p><b>Tree Plantation</b></p>
+            </td>
+
+            <td align="center">
+                <img src="event6.jpg"
+                     alt="Farewell Event"
+                     title="College Farewell"
+                     class="event-image">
+                <p><b>Farewell Party</b></p>
+            </td>
+        </tr>
+    </table>
+</section>
+
+
+<!-- Event Registration Form -->
+<section id="registration">
+
+    <div class="form-container">
+        <h2 class="highlight">Event Registration Form</h2>
+
+        <form onsubmit="document.getElementById('confirmation').value='Registration Successful!'; return false;">
+
+            <!-- Name -->
+            <label for="name">Name:</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="Enter your full name"
+                   required
+                   autofocus>
+
+            <!-- Email -->
+            <label for="email">Email:</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <!-- Date -->
+            <label for="date">Event Date:</label>
+            <input type="date"
+                   id="date"
+                   name="date"
+                   required>
+
+            <!-- Event Type -->
+            <label for="eventType">Event Type:</label>
+            <select id="eventType" required>
+                <option value="">Select Event</option>
+                <option value="sports">Sports</option>
+                <option value="cultural">Cultural</option>
+                <option value="workshop">Workshop</option>
+                <option value="seminar">Seminar</option>
+            </select>
+
+            <!-- Message -->
+            <label for="message">Message:</label>
+            <textarea id="message"
+                      rows="4"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <!-- Submit Button -->
+            <button type="submit">Register</button>
+
+            <br><br>
+
+            <!-- Output Confirmation -->
+            <output id="confirmation"></output>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- Event Feedback Section -->
+<section id="feedback">
+
+    <div class="feedback-form">
+        <h2 class="highlight">Event Feedback Form</h2>
+
+        <form>
+
+            <!-- Phone Number -->
+            <label for="phone">Phone Number:</label>
+            <input type="text"
+                   id="phone"
+                   placeholder="Enter 10-digit phone number"
+                   onblur="validatePhone()">
+
+            <p id="phoneMessage"></p>
+
+            <!-- Event Selection -->
+            <label for="eventSelect">Select Event:</label>
+            <select id="eventSelect" onchange="showFee()">
+                <option value="">Choose Event</option>
+                <option value="100">Sports Event</option>
+                <option value="200">Cultural Fest</option>
+                <option value="300">Workshop</option>
+            </select>
+
+            <p id="feeDisplay"></p>
+
+            <!-- Feedback Textarea -->
+            <label for="feedbackText">Feedback:</label>
+            <textarea id="feedbackText"
+                      rows="4"
+                      placeholder="Type your feedback..."
+                      onkeyup="countCharacters()"></textarea>
+
+            <p>Character Count:
+                <span id="charCount">0</span>
+            </p>
+
+            <!-- Image -->
+            <img src="event1.jpg"
+                 alt="Event Image"
+                 title="Double Click to Enlarge"
+                 class="feedback-image"
+                 ondblclick="enlargeImage(this)">
+
+            <br><br>
+
+            <!-- Submit Button -->
+            <button type="button"
+                    onclick="showConfirmation()">
+                Submit Feedback
+            </button>
+
+            <p id="confirmationMessage"></p>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- JavaScript -->
+<script>
+
+    /* onblur - Phone Validation */
+    function validatePhone() {
+        let phone = document.getElementById("phone").value;
+        let message = document.getElementById("phoneMessage");
+
+        if (phone.length === 10 && !isNaN(phone)) {
+            message.innerHTML = "Valid Phone Number";
+        } else {
+            message.innerHTML = "Invalid Phone Number";
+        }
+    }
+
+    /* onchange - Show Event Fee */
+    function showFee() {
+        let fee = document.getElementById("eventSelect").value;
+        document.getElementById("feeDisplay").innerHTML =
+            "Event Fee: ₹" + fee;
+    }
+
+    /* onclick - Confirmation */
+    function showConfirmation() {
+        document.getElementById("confirmationMessage").innerHTML =
+            "Feedback Submitted Successfully!";
+    }
+
+    /* ondblclick - Enlarge Image */
+    function enlargeImage(img) {
+        img.style.width = "350px";
+        img.style.height = "250px";
+    }
+
+    /* key event - Character Counter */
+    function countCharacters() {
+        let text =
+            document.getElementById("feedbackText").value;
+
+        document.getElementById("charCount").innerHTML =
+            text.length;
+    }
+
+</script>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Student Portal. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
